@@ -1,0 +1,31 @@
+QUINIGOL PREDICTOR 1.2 — PWA + proyecto Android
+
+CONTENIDO
+- index.html: aplicación web adaptable a móvil.
+- manifest.webmanifest y sw.js: instalación como PWA cuando se aloja en HTTPS.
+- android/: proyecto Android nativo WebView.
+- .github/workflows/build-android.yml: compilación automática del APK debug en GitHub Actions.
+
+FUNCIONES
+- Seis partidos y selección de un resultado por partido (0, 1, 2, M; M = 3 o más goles).
+- Tres fuentes configurables: LAE oficial, probabilidad real y otros porcentajes jugados.
+- Importación de PDF de porcentajes LAE: seleccionar el PDF oficial descargado y la aplicación intenta rellenar los doce equipos.
+- Probabilidad de 2, 3, 4, 5 y 6 aciertos, estimación de boletos rivales y premio medio por categoría.
+- Retorno esperado orientativo por apuesta.
+
+IMPORTANTE SOBRE LOS DATOS
+El PDF oficial de estadísticas de pronósticos de LAE contiene porcentajes de signos pronosticados/apostados hasta la fecha indicada; no son probabilidades objetivas de que ocurra el marcador. La app no inventa una fuente automática de probabilidades reales: esos datos se introducen manualmente (por ejemplo, estimándolos a partir de cuotas de mercado) y se pueden ponderar junto con LAE y otros jugados. El importador PDF requiere conexión para cargar PDF.js desde CDN.
+
+CÓMO OBTENER EL APK
+Este entorno no tiene Android SDK ni Gradle instalados, por lo que no se ha podido compilar aquí un APK binario. El proyecto Android está preparado para compilarse:
+1. Descomprime este paquete y sube la carpeta a un repositorio GitHub.
+2. En GitHub, abre Actions > Build Android APK > Run workflow.
+3. Al terminar, entra en la ejecución y descarga el artefacto "Quinigol-Predictor-APK". Dentro estará app-debug.apk.
+4. Pasa el APK a tu móvil Android y permite la instalación desde esa fuente cuando Android lo solicite.
+
+También puedes instalar la versión PWA: publica index.html, manifest.webmanifest y sw.js en un hosting HTTPS; abre la dirección en Chrome Android > menú > Instalar aplicación.
+
+MODELO DE PREMIOS
+El cálculo es estadístico y orientativo. Usa la recaudación introducida como aproximación al número de apuestas simples de 1 €, modela el número de aciertos de otros boletos con los porcentajes de la columna "Jugados" y distribuye el fondo según los porcentajes configurados en el código. Los escrutinios oficiales pueden incluir arrastres y ajustes por premios inferiores a 1 €. No es una cotización ni una garantía de cobro.
+
+Solo mayores de 18 años. Juega con responsabilidad.
